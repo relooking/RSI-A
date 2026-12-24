@@ -4,9 +4,19 @@
 Lilian Xu (first and corresponding author) and Bertrand Hassani  
 Quant AI Lab, Paris, France · Provisional manuscript
 
-A model can find a mentor’s employer by combining two facts. If it studies its own answer, will it answer directly next time? Can it still work the answer out? And if another model learns from those answers, will it learn the **next** lesson faster?
+**When a model studies its own answers, which gains carry over to the next round?** A model might answer a question more easily, choose better examples to study, or learn more from the same instruction. Each possibility calls for a different test.
 
-These are distinct steps on a possible path to recursive self-improvement. In controlled synthetic worlds, studying conclusions made direct answers substantially more accurate on selected questions. Factual rehearsal gave more correct chain endings. Replacing erroneous supervision helped some recipient answers. Consolidation and rehearsal first reached the recall criterion at the **same recorded check** on a subsequent lesson in every first-round pair. These experiments establish neither a self-improvement cycle nor efficacy on naturally occurring tasks.
+![RQ1 tests direct answers and reconstruction. RQ2 tests which answers become proposed lessons. RQ3 separately tests recipient performance and subsequent learning. Training on the 4B selections and improving the next round of lessons remain open questions.](docs/rsi-cycle.svg)
+
+**What would make this recursive?** One possibility is that the updated learner produces lessons that help the next learner more than its earlier lessons did. A useful test would give earlier and later lessons to identical copies of a recipient under the same training budget, then evaluate the lessons those recipients produce in turn.
+
+We tested parts of this path separately in synthetic worlds. The smaller models in RQ3 never trained on the post-practice Qwen3-4B selections in RQ2.
+
+| Question | Main comparison | What we observed |
+|---|---|---|
+| **RQ1 · Access** | Study selected conclusions or rehearse facts for the same number of updates. | On taught questions solved twice beforehand, studying conclusions improved direct answers. Rehearsal gave more correct step-by-step endings. |
+| **RQ2 · Supervision** | Practice a competing true fact or a matched one. Compare two ways of obtaining a premise. | False admissions rose by 18.86 percentage points with direct generation and 1.22 with reconstruction. The difference was **17.64 points** across seven qualifying worlds. |
+| **RQ3 · Learning** | Correct teaching labels in one test. In another, give learners with different histories the same 200 new facts. | Corrections helped some dependent answers. After one round, consolidation and rehearsal reached 90% recall at the **same recorded check** in every pair. Checks were ten updates apart. |
 
 ## Reproduce the results offline
 
@@ -38,7 +48,7 @@ Use the first command for the same-question analysis. The third rebuilds every C
 
 Worlds are the units for paired comparisons. Percentage-point differences (pp) weight worlds equally. Pooled counts describe questions. The two small models share graph seeds 10–12. Each model is summarized separately.
 
-## 1. What changes when models study conclusions they can already derive?
+## RQ1. What changes when models study conclusions they can already derive?
 
 Qwen3-0.6B-Base (10 worlds) and OLMo-2-0425-1B (3 worlds) first learned individual facts. Two branches then spent the same number of updates on factual rehearsal or consolidation with generated conclusions. We compared two direct wordings and one greedy two-hop ending per question. The main panel requires selection for training and two correct pre-update paths on a fixed evaluation panel.
 
@@ -75,7 +85,7 @@ A narrower question starts with zero correct wordings and a correct rehearsal en
 
 [Ordered records](data/keys.csv) · [Population counts](results/populations.csv) · [Wording masks](results/joint.csv) · [All 36 score combinations](results/paired_cells.csv) · [World and pooled summaries](results/paired.csv) · [Strict intersections and bounds](results/intersections.csv)
 
-## 2. How do reconstruction, composition and reuse affect self-generated supervision?
+## RQ2. How do reconstruction, composition and reuse affect self-generated supervision?
 
 **Selection.** Qwen3-4B-Base generated eight trajectories for each of 10,500 queries in seven worlds. Of these queries, 8,030 passed a six-of-eight vote. Taking the first 800 passes per world gave 5,152 correct and 448 false labels. **5,148 of the 5,152** correct selections already had a correct ending on an earlier greedy attempt. This measures novelty relative to that procedure. The four greedy misses had a sampled path with both hops right. Four other correct selections lacked such a witness.
 
@@ -85,7 +95,11 @@ A narrower question starts with zero correct wordings and a correct rehearsal en
 
 [Teaching bank](data/bank.csv) · [Focal schedules](data/schedule.csv) · [Teaching and rehearsal draws](data/teaching.csv) · [Wording outcomes](results/wording.csv) · [Final scores](results/worked.csv) · [Imposed draws](data/imposed.csv) · [Imposed outcomes](results/imposed.csv)
 
-**Truthful practice.** A student and their mentor may work at different companies. After practice on a true fact about the student, the model can give the student’s company when asked about the mentor. A downstream answer can then be consistent with that company and still be false for the original question.
+### How a true fact can lead to a false lesson
+
+Suppose a model practices the true statement *Nela works for Linden*. Later, we ask about her mentor. If the model supplies Nela’s employer in place of her mentor’s, even a perfect company directory will return the wrong city in this example.
+
+![Nela’s mentor Ivo works for Rowan in City A. Nela works for Linden in City B. Six of eight attempts that agree on City B can admit the wrong answer.](docs/mentor-example.svg)
 
 The Qwen3-4B-Base study paired competing and matched practice across two copies of each trained parent. Seven of twelve worlds passed both pre-update floors, giving 323 requests from 255 people. Regeneration supplied the composite intermediate directly. Atomic reconstruction first named the mentor. Both procedures then answered the final question. Six matching resolved endings out of eight were required for admission.
 
@@ -97,11 +111,13 @@ The equal-world interaction was **+17.64 pp** [11.74, 23.55]. The pooled request
 
 [Rendered token counts](data/lengths.csv) · [Assignments and screening](data/screen.csv) · [Twelve-world disposition](results/eligibility.csv) · [Primary and repeat attempts](data/votes.csv) · [Vote counts](results/practice.csv) · [Directional test](results/direction.csv) · [Weighting and omissions](results/sensitivity.csv)
 
+**Was the right answer available?** In the primary sample, 252 wrong answers passed the vote under competing practice and regeneration. In **244 of those 252 cases**, none of the eight attempts ended correctly. A stricter vote could reject the mistake. To find the truth, the model would have to look beyond those eight endings.
+
 **Proposed supervision.** A retrospective quarter-capacity replay retained 123 wrong labels in 156 slots under regeneration and 28 in 156 under atomic reconstruction. The interaction per eligible request fell to **6.79 pp** [−0.72, 14.31]. An unrestricted vote admitted 447 wrong labels in 550 slots and 79 in 426 respectively. A separate 64-draw diagnostic examines whether a correct candidate ever appeared. No recipient outcome has been verified for these post-practice 4B rosters.
 
 [Physical rosters](results/rosters.csv) · [Shared slots](results/overlap.csv) · [Later draws](data/later.csv) · [Candidate availability](results/availability.csv) · [Vote-size diagnostics](results/sampling.csv)
 
-## 3. Did a recipient benefit, and did subsequent learning improve?
+## RQ3. Did a recipient benefit, and did subsequent learning improve?
 
 **Replacing generated labels before training.** On dependent questions whose ordinary premise was mislabeled, replacing targets with truth improved greedy regeneration by 72.77 pp in Qwen and 53.55 pp in OLMo. Atomic changes were −0.36 and −4.08 pp. The same 800 keys were accepted in the same order within each pair. The training streams could still differ.
 

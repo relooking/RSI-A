@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1152" height="552" viewBox="0 0 1152 552" role="img" aria-labelledby="title description">
+<title id="title">Three questions about a possible path to recursive self-improvement</title>
+<desc id="description">RQ1 compares direct access to an answer with reconstructing it. RQ2 asks which answers survive a vote and a teaching quota. RQ3 separately tests the effect of corrected labels on dependent answers and the speed of learning 200 new facts. The studies do not form one training run. Dashed arrows show two open questions. What would recipients learn from the 4B selections, and would the updated learner generate more useful lessons next time?</desc>
+<defs>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#162f43}
+    .head{font-size:35px;font-weight:bold;letter-spacing:-.7px}
+    .tag{font-weight:bold;font-size:17px;letter-spacing:1.55px;fill:#006b63}
+    .stage{font-size:27px;font-weight:bold;letter-spacing:-.45px}
+    .question{font-size:22px;fill:#2b4456}
+    .label{font-size:18px;font-weight:bold;fill:#436172}
+    .open{fill:#9d3e16}
+    .ink{stroke:#173e53;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .teal{stroke:#00766b;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+    .gap{fill:none;stroke:#ad4318;stroke-width:2.6;stroke-dasharray:7 7;stroke-linecap:round}
+  </style>
+</defs>
+<rect width="1152" height="552" fill="#ffffff"/>
+<text class="head" x="30" y="52">A possible path to recursive self-improvement</text>
+<text class="tag" x="1120" y="49" text-anchor="end">RSI-A</text>
+<path d="M30 78H1122" stroke="#cfdbde" stroke-width="1.6"/>
+<!-- These are roles in a proposed cycle, not arms of one experiment. -->
+<g text-anchor="middle">
+  <text class="tag" x="193" y="119">RQ1  /  ACCESS</text>
+  <text class="tag" x="576" y="119">RQ2  /  SUPERVISION</text>
+  <text class="tag" x="959" y="119">RQ3  /  LEARNING</text>
+  <g transform="translate(193 199)">
+    <circle r="57" fill="#e6f4f1"/>
+    <path d="M-31 0Q0-60 31 0" class="teal"/>
+    <path d="M-31 0Q0 60 31 0" class="ink"/>
+    <circle cx="-31" r="7" fill="#173e53"/>
+    <circle cy="30" r="7" fill="#fff" stroke="#173e53" stroke-width="3"/>
+    <circle cx="31" r="8" fill="#00766b"/>
+    <path class="teal" d="M10-27l9 5-10 2"/>
+    <path class="ink" d="M9 20l10 2-9 5"/>
+  </g>
+  <g transform="translate(576 199)">
+    <circle r="57" fill="#e6f4f1"/>
+    <g fill="#00766b">
+      <circle cx="-30" cy="-24" r="5.6"/><circle cx="-10" cy="-24" r="5.6"/><circle cx="10" cy="-24" r="5.6"/><circle cx="30" cy="-24" r="5.6"/>
+      <circle cx="-30" cy="-6" r="5.6"/><circle cx="-10" cy="-6" r="5.6"/>
+    </g>
+    <g fill="#fff" stroke="#173e53" stroke-width="2.5">
+      <circle cx="10" cy="-6" r="4.6"/><circle cx="30" cy="-6" r="4.6"/>
+    </g>
+    <path d="M-30 9L-8 24V35H8V24L30 9Z" class="ink" style="fill:#fff"/>
+  </g>
+  <g transform="translate(959 199)">
+    <circle r="57" fill="#e6f4f1"/>
+    <path d="M-34 14L0 32 34 14M-34 0L0 18 34 0" class="ink"/>
+    <path d="M-34-14L0 4 34-14 0-32Z" class="teal" style="fill:#fff"/>
+    <path d="M-8-14H8M0-22V-6" class="teal"/>
+  </g>
+  <text x="384" y="183" class="label">Reuse as a premise</text>
+  <path d="M267 199H500" class="ink" style="stroke-width:2.5"/>
+  <path d="M491 193l10 6-10 6" class="ink"/>
+  <text x="768" y="183" class="label open">Train on 4B selections</text>
+  <path d="M650 199H885" class="gap"/>
+  <path d="M875 193l10 6-10 6" fill="none" stroke="#ad4318" stroke-width="3" stroke-linecap="round"/>
+  <text x="768" y="227" class="label open">Untested after practice</text>
+  <text class="stage" x="193" y="299">Answer a question</text>
+  <text class="stage" x="576" y="299">Select a lesson</text>
+  <text class="stage" x="959" y="299">Update the learner</text>
+  <text class="question" x="193" y="337">Can the model give the answer</text>
+  <text class="question" x="193" y="365">directly and still work it out?</text>
+  <text class="question" x="576" y="337">Which mistakes survive</text>
+  <text class="question" x="576" y="365">the vote and teaching quota?</text>
+  <text class="question" x="959" y="337">Do better labels help?</text>
+  <text class="question" x="959" y="365">Can it learn new facts faster?</text>
+  <path d="M959 389V442Q959 467 934 467H218Q193 467 193 442V390" class="gap"/>
+  <path d="M186 401l7-12 7 12" fill="none" stroke="#ad4318" stroke-width="3" stroke-linecap="round"/>
+  <text class="tag open" x="576" y="410">NEXT ROUND  /  OPEN QUESTION</text>
+  <text x="576" y="442" style="font-size:22px;font-weight:bold">Would this learner now produce more useful lessons?</text>
+</g>
+<rect width="1152" y="495" height="57" fill="#122d42"/>
+<text text-anchor="middle" x="576" y="531" style="font-size:20px;fill:#fff">Separate experiments in synthetic worlds. The dashed arrows mark links that remain untested.</text>
+</svg>

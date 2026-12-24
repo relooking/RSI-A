@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="486" viewBox="0 0 1040 486" role="img" aria-labelledby="title description">
+  <title id="title">How a true fact can lead to a false lesson</title>
+  <desc id="description">An illustrative example. Nela's mentor Ivo works for Rowan, based in City A. Nela herself works for Linden, based in City B. Using Nela's employer instead of her mentor's yields City B. If six of eight attempts agree on City B, the wrong answer passes the vote for possible use in training.</desc>
+  <defs>
+    <g id="person" stroke="currentColor" fill="none" stroke-width="2.8" stroke-linecap="round">
+      <circle cy="-9" r="9"/>
+      <path d="M-17 17c0-9 7-14 17-14s17 5 17 14z"/>
+    </g>
+    <g id="company" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6" fill="none">
+      <path d="M-20 17h40M-16 17v-34H4v34M4-5h12v22M-10-10h1M-3-10h1M-10-3h1M-3-3h1M-10 4h1M-3 4h1M-9 17v-6h6v6M10 2h.5M10 9h.5"/>
+    </g>
+    <g id="city" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8" fill="none">
+      <path d="M0 19C-3 15-15 4-15-5a15 15 0 0 1 30 0C15 4 3 15 0 19Z"/>
+      <circle cy="-5" r="5"/>
+    </g>
+    <path id="arrow" d="M-9-5 0 0-9 5" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif;fill:#162f43}
+      .eyebrow {font-weight:bold;font-size:15px;letter-spacing:1.75px}
+      .headline {font-size:35px;font-weight:bold;letter-spacing:-.7px}
+      .label {font-size:20px;fill:#435867}
+      .entity {font-weight:bold;font-size:23px}
+      .correct {fill:#006b63}
+      .mistake {fill:#a43711}
+      .edge {fill:none;stroke-width:2.4;stroke-linecap:round}
+    </style>
+  </defs>
+  <rect width="1040" height="486" fill="#ffffff"/>
+  <text class="eyebrow correct" x="30" y="33">RSI-A  /  ILLUSTRATIVE EXAMPLE</text>
+  <text class="headline" x="29" y="78">Where is Nela’s mentor’s employer based?</text>
+  <path d="M30 101h980" stroke="#cfdbde" stroke-width="1.5"/>
+  <!-- The top path follows the mentor relation. The lower path uses Nela's own employer. -->
+  <g stroke="#007b71">
+    <path class="edge" d="M111 221C150 221 130 170 184 170H270"/>
+    <use href="#arrow" x="270" y="170"/>
+    <path class="edge" d="M348 170H508"/>
+    <use href="#arrow" x="508" y="170"/>
+    <path class="edge" d="M586 170H742"/>
+    <use href="#arrow" x="742" y="170"/>
+  </g>
+  <g stroke="#bd481a">
+    <path class="edge" d="M111 245C150 245 130 306 184 306H508"/>
+    <use href="#arrow" x="508" y="306"/>
+    <path class="edge" d="M586 306H742"/>
+    <use href="#arrow" x="742" y="306"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="label" x="213" y="155">mentor</text>
+    <text class="label" x="428" y="155">works for</text>
+    <text class="label" x="664" y="155">based in</text>
+    <text class="label mistake" x="333" y="291">Nela herself works for</text>
+    <text class="label" x="664" y="291">based in</text>
+    <circle cx="73" cy="233" r="33" fill="#e9eef4"/>
+    <use href="#person" x="73" y="233" color="#193953"/>
+    <text class="entity" x="73" y="293">Nela</text>
+    <g fill="#e2f5f0">
+      <circle cx="309" cy="170" r="32"/>
+      <circle cx="547" cy="170" r="32"/>
+      <circle cx="781" cy="170" r="32"/>
+    </g>
+    <use href="#person" x="309" y="170" color="#006b63"/>
+    <use href="#company" x="547" y="170" color="#006b63"/>
+    <use href="#city" x="781" y="170" color="#006b63"/>
+    <text class="entity" x="309" y="230">Ivo</text>
+    <text class="entity" x="547" y="230">Rowan</text>
+    <text class="entity correct" x="781" y="230">City A</text>
+    <g fill="#fcece5">
+      <circle cx="547" cy="306" r="32"/>
+      <circle cx="781" cy="306" r="32"/>
+    </g>
+    <use href="#company" x="547" y="306" color="#a43711"/>
+    <use href="#city" x="781" y="306" color="#a43711"/>
+    <text class="entity" x="547" y="366">Linden</text>
+    <text class="entity mistake" x="781" y="366">City B</text>
+  </g>
+  <g font-size="19" font-weight="bold">
+    <text class="correct" x="838" y="165">Correct answer</text>
+    <text class="label" font-weight="normal" x="838" y="191">Ivo’s company</text>
+    <text class="mistake" x="838" y="301">Wrong answer</text>
+    <text class="label" font-weight="normal" x="838" y="327">Nela’s company</text>
+  </g>
+  <path d="M0 393h1040v93H0Z" fill="#122d42"/>
+  <g fill="#ffb38d">
+    <circle cx="39" cy="440" r="9"/><circle cx="66" cy="440" r="9"/>
+    <circle cx="93" cy="440" r="9"/><circle cx="120" cy="440" r="9"/>
+    <circle cx="147" cy="440" r="9"/><circle cx="174" cy="440" r="9"/>
+    <g fill="none" stroke="#b3c5cf" stroke-width="2">
+      <circle cx="201" cy="440" r="8"/><circle cx="228" cy="440" r="8"/>
+    </g>
+  </g>
+  <text x="267" y="434" font-size="23" font-weight="bold" style="fill:#fff">If 6 of 8 attempts agree on City B, the wrong answer passes.</text>
+  <text x="267" y="462" font-size="20" style="fill:#d7e6ed">It can now enter the pool of examples for the next round of training.</text>
+</svg>
