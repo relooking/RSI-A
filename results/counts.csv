@@ -1,0 +1,10 @@
+comparison,worlds_matching,worlds_observed
+criterion.OLMo.round1.ties,3,3
+criterion.OLMo.round2.ties,3,3
+criterion.OLMo.round3.ties,3,3
+criterion.Qwen.round1.ties,10,10
+criterion.Qwen.round2.ties,6,10
+criterion.Qwen.round3.ties,9,10
+net.OLMo.at_least_ten,3,3
+net.Qwen.at_least_ten,10,10
+worked.atomic_ahead,8,8

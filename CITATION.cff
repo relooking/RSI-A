@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this software and the associated paper when using these analyses."
+type: software
+title: "Do Better Answers Make Better Learners? Testing a Path to Recursive Self-Improvement in Language Models"
+authors:
+  - family-names: Xu
+    given-names: Lilian
+    affiliation: "Quant AI Lab, Paris, France"
+  - family-names: Hassani
+    given-names: Bertrand
+    affiliation: "Quant AI Lab, Paris, France"
+abstract: "Offline scoring of synthetic relational reasoning, supervised practice, label substitution and subsequent learning."
+keywords:
+  - self-training
+  - language models
+  - reproducibility

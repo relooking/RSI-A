@@ -1,0 +1,13 @@
+world,assigned,birth,work,people,observed,disposition
+64200,176,29,32,45,1,paired
+64201,180,12,27,35,1,paired
+64202,120,1,15,16,0,birth_below_12
+64203,164,19,37,43,1,paired
+64204,144,23,26,39,1,paired
+64205,96,13,15,23,1,paired
+64206,104,3,13,14,0,birth_below_12
+64207,156,11,33,34,0,birth_below_12
+64208,104,19,16,26,1,paired
+64209,132,11,19,27,0,birth_below_12
+64210,152,28,27,44,1,paired
+64211,180,7,32,36,0,birth_below_12
