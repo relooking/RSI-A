@@ -1,7 +1,7 @@
 # Do Better Answers Make Better Learners?
 
 **Testing a Path to Recursive Self-Improvement in Language Models**  
-Lilian Xu (first and corresponding author) and Bertrand Hassani  
+Lilian Xu and Bertrand Hassani  
 Quant AI Lab, Paris, France · Provisional manuscript
 
 **When a model studies its own answers, which gains carry over to the next round?** A model might answer a question more easily, choose better examples to study, or learn more from the same instruction. Each possibility calls for a different test.
